@@ -1,0 +1,50 @@
+@import url("rail.css");
+body.with-rail{padding-top:0;padding-right:0;padding-bottom:90px;background:#f3f6fa;color:#182740;font:14px/1.6 "Malgun Gothic",sans-serif;letter-spacing:-.25px}
+#desk *{box-sizing:border-box;color:inherit;letter-spacing:inherit;font-family:inherit;word-break:keep-all;overflow-wrap:anywhere}
+#desk a{text-decoration:none}
+#desk header,.line,#desk nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#desk header{background:white;padding:15px 3%;border-bottom:1px solid #e2e8f0;font-size:13px;font-weight:600}
+#desk article{max-width:1550px;margin:auto;padding:28px 3%}
+#desk h1{font-size:25px;letter-spacing:-1px;line-height:1.4;margin:5px 0}
+#desk h2{font-size:18px;margin:6px 0 14px;line-height:1.45}
+#desk p{color:#63718a;margin:6px 0 20px}
+#desk small,#desk label{color:#596c85;display:block;font-size:12px;font-weight:600}
+#desk button,#desk input,#desk select,#desk textarea,#desk .foot a{border-radius:8px;border:1px solid #d6dfeb;padding:9px 12px;font:inherit;font-size:13px;background:white;color:#263958;max-width:100%}
+#desk input:not([type=checkbox]),#desk textarea{width:100%;margin:5px 0 10px}
+#desk .line input{flex:1;min-width:100px;margin:0}
+#desk textarea{resize:vertical;min-height:85px}
+#desk button,#desk select,#desk summary{cursor:pointer;font-weight:600}
+#desk button:hover,#desk a:hover{color:#1162cf;border-color:#7299dd}
+#desk button.primary,#desk nav a.active{background:#235ee5;color:white;border-color:#235ee5}
+#desk button.primary:hover{background:#1547bb}
+#desk .grow{flex:1}
+.tiles,.split,.work{display:grid;gap:20px;grid-template-columns:repeat(4,minmax(0,1fr));margin:25px 0}
+#desk .tiles a,#catalog,#desk aside,.work,#desk nav{background:white;border:1px solid #e0e6ef;border-radius:16px;box-shadow:0 4px 12px #152b5006;padding:20px}
+#desk .tiles a{border-top:4px solid #2d67eb}
+#desk .tiles a:nth-child(3){background:#14305d;color:white;border-color:#49d6c3}
+#desk .tiles a:nth-child(3) small{color:#75efda}
+#catalog{margin-top:15px;padding:4px 18px}
+#catalog a{display:grid;align-items:center;grid-template-columns:48px 26% 1fr 76px;padding:13px 4px;border-bottom:1px solid #eef1f7;gap:10px}
+#catalog a span{color:#61728d;font-size:13px}
+.split{grid-template-columns:minmax(290px,32%) minmax(0,1fr);margin:0}
+#desk aside{align-self:start;position:sticky;top:15px}
+#desk em{font-style:normal;font-size:11px;font-weight:bold;letter-spacing:1px;background:#ffe9ec;color:#ce2849;border-radius:6px;padding:4px 9px}
+#feed{height:clamp(330px,54vh,720px);overflow:auto;margin-bottom:16px;border-block:1px solid #e7edf5}
+.bubble{display:flex;gap:10px;padding:12px 0;font-size:13px}
+#desk .bubble small{display:inline;font-weight:400}
+#desk i{display:grid;place-items:center;border-radius:50%;background:hsl(var(--h) 74% 92%);color:hsl(var(--h) 52% 32%);width:32px;height:32px;flex-shrink:0;font-weight:bold;font-style:normal}
+#desk nav{padding:10px;margin-bottom:20px;gap:4px}
+#desk nav a{font-size:13px;padding:7px 10px;font-weight:600;border-radius:7px}
+#desk .work{grid-template-columns:minmax(145px,32%) minmax(0,1fr);margin:16px 0;min-height:340px}
+#desk #list button{width:100%;text-align:left;margin:4px 0;padding:13px;line-height:1.3}
+#desk #list small{display:inline;font-size:11px;line-height:2.1}
+#desk #list .picked{background:#ecf3ff;border-color:#4f84ee;color:#1950b8}
+#desk .copy{background:#f4f7fc;padding:15px;border-radius:9px;margin:10px 0 16px;white-space:pre-line}
+#desk .actions{margin:15px 0}
+#desk details,.history{margin-top:15px;border-top:1px solid #e6edf3;padding-top:12px;font-size:12px;color:#596c85}
+#desk #result{background:#def5ef;color:#145e56;padding:13px 16px;border-radius:10px;font-size:13px}
+#desk .foot{margin-top:18px}
+@media(max-width:1160px){.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:890px){.split{display:flex;flex-direction:column}#desk aside{position:static;width:100%}#feed{height:190px}}
+@media(max-width:600px){#desk .work,.tiles{grid-template-columns:1fr}#catalog a{grid-template-columns:35px 1fr 60px}#catalog a span{display:none}#desk header{font-size:11px}#desk .work{padding:13px}}
+#desk button:disabled{opacity:.42;cursor:not-allowed}#desk #role{float:right;margin:0 0 10px 8px}#desk .work{clear:both}#desk .detail>button{margin:0 6px 6px 0}

@@ -1,0 +1,57 @@
+const pw=require(process.env.USERPROFILE+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'),fs=require('fs'),assert=require('assert'),url=k=>require('url').pathToFileURL(__dirname+'/'+k+'.html').href
+;(async()=>{
+const b=await pw.chromium.launch({channel:'chrome',headless:true})
+try{
+const p=await b.newPage({viewport:{width:1440,height:940}}),errors=[]
+p.on('pageerror',e=>{errors.push(e.message);console.log(e.message)})
+p.on('dialog',d=>d.accept())
+p.setDefaultTimeout(3200)
+const goto=k=>p.goto(url(k)),click=s=>p.locator(s).click(),act=a=>p.getByRole('button',{name:a,exact:true}).click(),check=async s=>assert((await p.innerText('#result')).includes(s),await p.innerText('#result'))
+await goto('index')
+const ids=await p.locator('#catalog a').evaluateAll(aa=>aa.map(a=>a.getAttribute('href').split('.')[0]))
+assert.equal(ids.length,67)
+await goto(312);await p.screenshot({path:__dirname+'/preview-312.png'})
+await act('공지 송출');await check('채팅 전달')
+await act('반복 예약');await check('다음 안내');await act('예약 해제')
+await click('#desk nav a[href="307.html"]');assert((await p.innerText('#feed')).includes('존중'))
+await act('추첨');await check('먼저')
+for(let a of ['이벤트 시작','응모 마감','추첨','당첨자 발표'])await act(a)
+await check('윤슬')
+await goto(434)
+for(let a of ['휴가 신청','승인','취소 요청','취소 승인'])await act(a)
+await check('12일')
+await goto(409);await act('상신');await act('승인');await check('대표 결재 대기');await act('승인');await check('대표 결재 완료')
+await goto(410);await act('예약');await click('[data-do=row1]');await act('예약');await check('기존 예약')
+await goto(401);await act('로그인');await p.waitForURL(url(404))
+await goto(421);await p.fill('#content','테스트 공지');await act('공지 등록');await goto(312);assert((await p.innerText('.copy')).includes('테스트 공지'))
+await p.evaluate(()=>sessionStorage.clear())
+await goto(308);await act('실제치 송출');await check('발표 전');await act('발표 수신 모의');await act('실제치 송출');await check('채팅 전달')
+await goto(310);await p.selectOption('#role',{label:'방송 진행자'});assert(await p.getByRole('button',{name:'속보 송출'}).isDisabled())
+await goto(427);await p.fill('#amount','33000');await act('제출');await act('승인');await goto(428);assert.equal(await p.inputValue('#amount'),'33000');await act('지급 기록');await act('전표 대조');await act('지급 기록');await check('이미 지급')
+await p.evaluate(()=>sessionStorage.clear())
+console.log('flows ok')
+let edges=0
+for(let id of ids){
+await goto('index');await click('#catalog [href="'+id+'.html"]');await p.waitForURL(url(id))
+assert.equal(await p.locator('.siterail .on').count(),1)
+const h=p.locator('h1'),ta=p.locator('.mtn-editor textarea')
+await h.click({modifiers:['Alt']});await ta.fill('review-'+id);await click('.mtn-editor .mtn-btn:text-is("저장")')
+await p.reload();await h.click({modifiers:['Alt']});assert.equal(await ta.inputValue(),'review-'+id)
+await click('.mtn-editor .mtn-btn:text-is("저장")')
+await click('[data-do=row1]');await click('[data-do=cancel]')
+await p.selectOption('#mode',{label:'결과 미확인'});await click('[data-do=op0]');await check('중복 요청');await click('[data-do=refresh]')
+await p.selectOption('#mode',{label:'권한 없음'});await click('[data-do=op0]');await check('권한')
+await click('[data-do=refresh]');await click('[data-do=row0]');await click('[data-do=op0]')
+await p.waitForLoadState()
+if(p.url()!==url(id))await goto(id)
+const links=await p.locator('.foot a').evaluateAll(aa=>aa.map(a=>a.getAttribute('href')))
+for(let href of links){
+await click('.foot [href="'+href+'"]');await p.waitForURL(url(href.split('.')[0]));await p.goBack();await p.waitForURL(url(id));edges++}
+console.log(id)
+}
+const dl=p.waitForEvent('download');await click('.mtn-bar .mtn-btn:text-is("내보내기")')
+const notes=fs.readFileSync(await (await dl).path(),'utf8')
+for(let id of ids)assert(notes.includes('review-'+id),id)
+assert.deepEqual(errors,[]);console.log('PASS',b.version(),ids.length,edges)
+}finally{await b.close()}
+})()

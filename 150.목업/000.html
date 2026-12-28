@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>000 샘플 화면 — 목업 관례 본보기</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <!-- ── 캡션: [← 목록] · 화면번호 태그 · 화면 이름 · 한 줄 설명 · 관련 화면 링크 ── -->
+  <div class="caption"><a class="back" href="index.html">← 목록</a><span class="tag">000</span><b>샘플 화면</b> · 이 파일을 복사해 새 화면을 시작한다 <span class="rule"></span><span>관련 화면은 여기에 링크</span></div>
+
+  <!-- ── 안내띠: 이 화면이 지키는 규칙·설계 의도를 위에 못박는다 ── -->
+  <div class="alertbar info"><span class="ic">▦</span>
+    <div><b>화면 하나가 파일 하나, 장면(폰) 여러 장으로 흐름을 그린다.</b> 폰 한 대가 장면 하나이고 아래 캡(cap)이 장면 번호와 요지를 단다.
+      팝업·시트는 장면으로 그리거나 하단 popups 구역에 모은다. 결정권자는 아무 요소나 <b>더블클릭</b>해 메모를 남긴다(링크는 Alt+클릭).</div>
+  </div>
+
+  <div class="phones">
+    <!-- ── 장면 ①: 폰 한 대 = 장면 하나 ── -->
+    <div class="phone">
+      <div class="screen short">
+        <div class="pstatus"><span>12:34</span><span class="r">▂▄▆ 87%</span></div>
+        <!-- 이벤트 자리에는 data-nid 고정 이름표를 심는다. 410 화면이벤트표의 id 칸과 메모가 이 이름으로 요소를 찾는다 -->
+        <div class="pheader"><h1>샘플</h1><a class="ic" data-nid="검색버튼">⌕</a><a class="ic" data-nid="새항목버튼">＋</a></div>
+        <div class="psec">목록 구역</div>
+        <div class="plist rnd">
+          <div class="prow"><div class="av p1">🙂</div>
+            <div class="bd"><div class="nm">행 하나 <span class="b person">배지</span></div>
+              <div class="ds">부가 설명 줄</div></div>
+            <div class="rt"><span class="tm">12:30</span><span class="unread">2</span></div></div>
+          <div class="prow"><div class="av p2">📦</div>
+            <div class="bd"><div class="nm">행 둘</div><div class="ds">어제 갱신</div></div>
+            <div class="rt"><span class="tm">어제</span></div></div>
+        </div>
+        <div class="why" style="margin:0 14px;background:#fff;border-left-color:var(--pbrand);color:var(--pdim)">
+          why 상자 — 이 화면이 왜 이렇게 생겼는지, 지키는 규칙이 무엇인지 적는다.
+        </div>
+        <div style="flex:1"></div>
+        <div class="ptabbar" data-ptab="홈"></div>
+      </div>
+      <div class="cap">① 장면 캡 — 번호와 요지 한 줄. 흐름이 있으면 ②③으로 잇는다</div>
+    </div>
+
+    <!-- ── 장면 ②: 바텀시트 관례 — 뒤 화면을 어둡게 깔고 그 위에 시트 ── -->
+    <div class="phone">
+      <div class="screen short">
+        <div class="pstatus"><span>12:35</span><span class="r">▂▄▆ 87%</span></div>
+        <div style="position:relative;flex:1;overflow:hidden">
+          <div style="filter:brightness(.55);pointer-events:none">
+            <div class="pheader"><h1>샘플</h1></div>
+            <div class="psec">목록 구역 (뒤에 깔린 ① 화면)</div>
+          </div>
+          <div style="position:absolute;left:0;right:0;bottom:0;background:var(--pcard);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(10,25,40,.25);padding:0 14px 14px">
+            <div style="width:44px;height:5px;border-radius:3px;background:#dfe5ea;margin:10px auto 6px"></div>
+            <div style="font-size:15px;font-weight:800;padding:2px 4px 10px">바텀시트 제목</div>
+            <div class="pinput focus" style="margin:0 2px 8px">입력 견본<span class="cur"></span></div>
+            <div class="duibtns"><a class="sel">✓ 저장</a><a class="mut">취소</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">② 시트 관례 — ①이 어두워진 위에 레이어(같은 화면임이 보이게)</div>
+    </div>
+  </div>
+
+  <!-- ── 팝업 구역: 확인 대화상자들은 여기 모은다 ── -->
+  <div class="popups">
+    <div class="popup-cap"><b>확인 대화상자</b><span class="rule"></span></div>
+    <div class="row">
+      <div class="pmodal">
+        <div class="mh">팝업 제목</div>
+        <div class="mb">무엇이 벌어지는지, 되돌릴 수 있는지 적는다.</div>
+        <div class="mf"><a>취소</a><a class="pri">확인</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 범례: 프로토콜 바인딩·근거 규칙 — 화면과 설계를 잇는 끈 ── -->
+  <div class="legend">
+    <span class="k">바인딩: 행 클릭 요청→<b>XX-0000</b> · 새항목버튼 요청→<b>XX-0100</b> · 목록 갱신←<b>XX-E001</b> · 배지 표시=<b>XX-E001.status</b> · 합계 계산=<b>Σ(행)</b> — 네 표기(요청→ 갱신← 표시= 계산=)는 별지 41 5.5의 표준이다. 코드는 501의 실제 코드여야 한다</span>
+    <span class="k"><b>도출</b> — 이 화면을 그리다 발견한 빈 곳은 여기 적고 990 도출백로그에 등재한다. 501에 없는 코드를 적었으면 그것도 도출이다</span>
+  </div>
+</div>
+<script src="nav.js"></script>
+<script src="annotate.js"></script>
+</body>
+</html>

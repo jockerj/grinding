@@ -1,0 +1,9 @@
+@import url("rail-base.css");
+body.with-rail{padding-left:235px}
+.siterail{width:235px;background:#112039;padding:18px 10px 100px;--brand:#73ead0;--dim:#a4b3cc;color:white}
+.siterail .brand2{margin-bottom:20px}.siterail a{color:#d9e4f6}.siterail a.on{background:#204054;color:#89f4dc}
+body.toggle .siterail{display:none}body.toggle{padding-left:0}
+.siterail{font:14px/1.6 "Malgun Gothic",sans-serif;letter-spacing:-.25px;--text:#d9e0ea;--border:#243043;--border-soft:#1b2534;--mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.siterail a{text-decoration:none}
+@media(min-width:1161px){.siterail{display:block}body.toggle .siterail{display:none}}
+@media(max-width:1160px){body.with-rail{padding-left:0}.siterail{display:none}body.toggle .siterail{display:block;top:70px}}
